@@ -21,6 +21,8 @@ llamacpp_logs_dir: /var/log/llama.cpp
 # recent build. Validated good commit: 05f2dcf (2026-09-17).
 llamacpp_repo: https://github.com/ggml-org/llama.cpp.git
 llamacpp_version: master
+llamacpp_git_depth: 1
+llamacpp_build_is_dev: true
 
 # --- Hardware backend ---
 # backend: "cpu" | "vulkan" | "cuda"

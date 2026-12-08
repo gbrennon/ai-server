@@ -28,7 +28,7 @@
     repo: "{{ llamacpp_repo }}"
     dest: "{{ llamacpp_install_dir }}"
     version: "{{ llamacpp_version }}"
-    depth: 1
+    depth: "{{ llamacpp_git_depth }}"
     force: true
 - name: Read checked-out llama.cpp source commit
   ansible.builtin.command:
@@ -53,7 +53,7 @@
 
 - name: Compute desired build config
   ansible.builtin.set_fact:
-    desired_build_config: "{{ llamacpp_source_commit.stdout | trim }}:{{ llamacpp_backend }}:{{ llamacpp_hip_architecture | default('') }}:all-cli"
+    desired_build_config: "{{ llamacpp_source_commit.stdout | trim }}:{{ llamacpp_backend }}:{{ llamacpp_hip_architecture | default('') }}:{{ llamacpp_git_depth }}:{{ llamacpp_build_is_dev | bool }}:all-cli"
 
 - name: Set rebuild flag when config changed
   ansible.builtin.set_fact:
@@ -65,6 +65,7 @@
     cmake -B {{ llamacpp_build_dir }}
     -DGGML_NATIVE={{ 'OFF' if llamacpp_backend == 'rocm' else 'ON' }}
     -DLLAMA_BUILD_SERVER=ON
+    -DLLAMA_BUILD_IS_DEV={{ 'ON' if llamacpp_build_is_dev | bool else 'OFF' }}
     -DLLAMA_BUILD_EXAMPLES=ON
     -DGGML_VULKAN={{ 'ON' if llamacpp_backend == 'vulkan' else 'OFF' }}
     -DGGML_CUDA={{ 'ON' if llamacpp_backend == 'cuda' else 'OFF' }}
