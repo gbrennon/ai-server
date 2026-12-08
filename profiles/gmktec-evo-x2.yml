@@ -1,7 +1,11 @@
 ---
+llamacpp_version: v1.0.0
+llamacpp_install_dir: /opt/llama.cpp-v1.0.0
 llamacpp_backend: rocm
-llamacpp_build_dir: /opt/llama.cpp/build-hip
 llamacpp_hip_architecture: gfx1151
+llamacpp_git_depth: 0
+llamacpp_build_is_dev: false
+llamacpp_build_dir: /opt/llama.cpp-v1.0.0/build-hip
 llamacpp_hip_compiler: /opt/rocm/llvm/bin/clang++
 llamacpp_runtime_library_path: /opt/rocm/lib:/opt/rocm/lib64:/opt/rocm/core-7.14/lib
 llamacpp_extra_args: >-
