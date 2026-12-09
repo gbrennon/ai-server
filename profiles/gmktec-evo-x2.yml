@@ -1,28 +1,29 @@
 ---
-llamacpp_version: v1.0.0
-llamacpp_install_dir: /opt/llama.cpp-v1.0.0
+llamacpp_version: b13084
+llamacpp_install_dir: /opt/llama.cpp-b13084
 llamacpp_backend: rocm
 llamacpp_hip_architecture: gfx1151
 llamacpp_git_depth: 0
 llamacpp_build_is_dev: false
-llamacpp_build_dir: /opt/llama.cpp-v1.0.0/build-hip
+llamacpp_build_dir: /opt/llama.cpp-b13084/build-hip
 llamacpp_hip_compiler: /opt/rocm/llvm/bin/clang++
 llamacpp_runtime_library_path: /opt/rocm/lib:/opt/rocm/lib64:/opt/rocm/core-7.14/lib
 llamacpp_extra_args: >-
   -ngl 999 --device ROCm0 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0
   --split-mode layer --parallel 1
-  --reasoning off --temp 0.2 --repeat-penalty 1.1
-  --repeat-last-n 512 --frequency-penalty 0.1 --n-predict 4096
+  --reasoning auto --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0
+  --presence-penalty 0.0 --repeat-penalty 1.0 --frequency-penalty 0.0
+  --repeat-last-n 512 --n-predict 4096
 llamacpp_threads: 16
 llamacpp_ctx_size: 131072
 gpu_performance_mode: true
-llamacpp_model_url: https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/resolve/main/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf
-llamacpp_model_file: Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf
+llamacpp_model_url: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf
+llamacpp_model_file: Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf
 gateway_enabled: true
 gateway_dns_lan_listen: true
 client_provider_name: gbrennon-server
-client_model_id: qwen3-coder-30b
+client_model_id: qwen4-35b-a3b
 gateway_api_hostname: api.gbrennon.home.arpa
 client_max_tokens: 4096
-client_reasoning: false
+client_reasoning: true
 

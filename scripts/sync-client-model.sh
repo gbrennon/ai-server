@@ -114,12 +114,18 @@ def model_record(
     context = int(detected["context"])
     configured_max_tokens = int(profile.get("client_max_tokens", 8192))
     max_tokens = min(context, configured_max_tokens)
+    configured_reasoning = profile.get("client_reasoning")
+    reasoning = (
+        bool(configured_reasoning)
+        if configured_reasoning is not None
+        else bool(detected["reasoning"])
+    )
     return {
         "id": model,
         "name": f"{model} ({provider})",
         "contextWindow": context,
         "maxTokens": max_tokens,
-        "reasoning": bool(detected["reasoning"]),
+        "reasoning": reasoning,
         "input": ["text"],
         "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0},
     }
@@ -221,7 +227,8 @@ atomic_write(omp_path, omp, "yaml")
 atomic_write(omp_runtime_path, omp_runtime, "yaml")
 verb = "registered" if action == "register" else "unregistered"
 detail = (
-    f" model={model_id} context={detected['context']} reasoning={detected['reasoning']}"
+    f" model={model_id} context={detected['context']} "
+    f"reasoning={pi_provider['models'][0]['reasoning']}"
     if action == "register"
     else ""
 )
