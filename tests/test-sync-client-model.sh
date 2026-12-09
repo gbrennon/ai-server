@@ -18,6 +18,7 @@ profile = {
     "client_model_id": "test-model",
     "gateway_api_hostname": "api.test.gbrennon.home.arpa",
     "client_max_tokens": 4096,
+    "client_reasoning": True,
 }
 (root / "profile.yml").write_text(yaml.safe_dump(profile), encoding="utf-8")
 (root / "model.json").write_text(
@@ -38,7 +39,7 @@ profile = {
         {
             "default_generation_settings": {
                 "n_ctx": 32768,
-                "params": {"reasoning_format": "deepseek"},
+                "params": {"reasoning_format": "none"},
             },
             "model_path": "/models/Detected-Q4.gguf",
         }
